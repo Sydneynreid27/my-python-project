@@ -1,0 +1,70 @@
+# Terminal Session History - Exported from Terminal 2
+
+## Commands and Output:
+
+(base) sydneyreid@Sydneys-MacBook-Air my-python-project %  source /Users/sydneyreid/my-python-project/venv/b
+in/activate
+(venv) (base) sydneyreid@Sydneys-MacBook-Air my-python-project % cd ~/Desktop
+mkdir testing_project
+cd testing_project
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % touch test_sum.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % open -a TextEdit test_sum.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % python test_sum.py
+Everything passed
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % touch test_sum_2.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % open -a TextEdit test_sum_2.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % python test_sum_2.py
+Traceback (most recent call last):
+  File "/Users/sydneyreid/Desktop/testing_project/test_sum_2.py", line 9, in <module>
+    test_sum_tuple()
+    ~~~~~~~~~~~~~~^^
+  File "/Users/sydneyreid/Desktop/testing_project/test_sum_2.py", line 5, in test_sum_tuple
+    assert sum((1, 2, 2)) == 6, "Should be 6"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Should be 6
+
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % touch test_sum_unittest.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % open -a TextEdit test_sum_unittest.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % python test_sum_unittest.py
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % $ pip install nose2
+$ python -m nose2
+zsh: command not found: $
+zsh: command not found: $
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % pip install nose2
+Collecting nose2
+  Downloading nose2-0.16.0-py3-none-any.whl (213 kB)
+Installing collected packages: nose2
+Successfully installed nose2-0.16.0
+
+[notice] A new release of pip is available: 25.3 -> 26.0.1
+To update, run: pip install --upgrade pip
+(venv) (base) sydneyreid@Sydneys-MacBook-Air testing_project % python -m nose2
+.F..F
+======================================================================
+FAIL: test_sum_tuple (test_sum_unittest.TestSum.test_sum_tuple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sydneyreid/Desktop/testing_project/test_sum_unittest.py", line 10, in test_sum_tuple
+    self.assertEqual(sum((1, 2, 2)), 6, "Should be 6")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 != 6 : Should be 6
+
+======================================================================
+FAIL: test_sum_tuple (test_sum_2.test_sum_tuple)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/sydneyreid/Desktop/testing_project/test_sum_2.py", line 5, in test_sum_tuple
+    assert sum((1, 2, 2)) == 6, "Should be 6"
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: Should be 6
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+FAILED (failures=2)
+
+## Summary:
+- Created testing_project directory
+- Created and tested sum functions
+- Installed nose2 testing framework
+- Ran tests with 2 failures (both expecting sum((1, 2, 2)) == 6, but it equals 5)
